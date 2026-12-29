@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 import random
+from pathlib import Path
 
 
 load_dotenv()
@@ -12,6 +13,9 @@ intents = discord.Intents.default()
 intents.message_content = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
+
+DOSSIER_IMAGES = Path(__file__).parent / "images"
+EXTENSIONS = {".png", ".jpg", ".jpeg, '.gif", ".webp"}
 
 
 @bot.event
@@ -60,5 +64,22 @@ async def cv(interaction: discord.Interaction):
 
     await interaction.response.send_message(response)
     print(f"[/cv] {interaction.user} : {response}")
+
+@bot.tree.command(name="images", description="Affiche une image")
+async def img(interaction: discord.Interaction):
+    images=[]
+    if DOSSIER_IMAGES.is_dir:
+        images = [f for f in DOSSIER_IMAGES.iterdir() if f.suffix.lower() in EXTENSIONS]
+
+    if not images:
+        await interaction.response.send_message("Je n'ai aucune image pour l'instant.", ephemeral=True)
+        print(f"[/img] {interaction.user} : aucune image trouvée")
+        return
+
+    image = random.choice(images)
+
+    await interaction.response.defer()
+    await interaction.followup.send(file=discord.File(image))
+    print(f"[/img] {interaction.user} : {image.name}")
 
 bot.run(TOKEN)
