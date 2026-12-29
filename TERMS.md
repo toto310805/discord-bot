@@ -9,4 +9,4 @@ En utilisant ce bot, vous acceptez les conditions suivantes :
 - L'accès au bot peut être retiré en cas d'abus.
 - Ces conditions peuvent être modifiées à tout moment.
 
-Contact : TON_CONTACT
+Contact : https://github.com/toto310805/discord-bot/issues
